@@ -54,3 +54,20 @@ Write output:       0.382424 \
 TOTAL end-to-end:   304863 
 
 ============================
+
+Hardware:
+
+=== Timing breakdown (ms) ===
+
+Parse input:        26.4705 \
+Init XRT:           167.879 \
+BO alloc:           1.59286 \
+H2D write:          0.252889 \
+H2D sync:           0.38543 \
+Kernel (wait):      246.895 \
+D2H sync:           0.072798 \
+D2H read:           0.013656 \
+Write output:       2.20446 \
+TOTAL end-to-end:   445.808 \
+
+============================
