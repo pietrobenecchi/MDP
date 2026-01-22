@@ -1,16 +1,20 @@
 # MDP
 
-versione 1:
+TIMING 
 
-RTL to xo.
-Compilare con il file .tcl le tre risorse .v
+Version 2 
+Hw emulation:
 
-xo to xclbin
-
-v++ -t hw_emu -g -s \
-  --platform xilinx_u55c_gen3x16_xdma_3_202210_1 \
-  --link /home/pietrobenecchi/xo/panda.xo \
-  -o /home/pietrobenecchi/xo/panda.xclbin
-
-Host application:
+=== Timing breakdown (ms) ===
+Parse input:        68.5416
+Init XRT:           21818.3
+BO alloc:           124.51
+H2D write:          1.85389
+H2D sync:           133.515
+Kernel (wait):      321048
+D2H sync:           41.4254
+D2H read:           0.072604
+Write output:       0.210913
+TOTAL end-to-end:   343236
+============================
 
