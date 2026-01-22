@@ -16,7 +16,24 @@ Kernel (wait):      321048 \
 D2H sync:           41.4254 \
 D2H read:           0.072604 \
 Write output:       0.210913 \
-TOTAL end-to-end:   343236 \
+TOTAL end-to-end:   343236 
 
 ============================
 
+Version 1
+Hw emulation:
+
+=== Timing breakdown (ms) ===
+
+Parse input:        43.927 \
+Init XRT:           21472.9 \
+BO alloc:           125.01 \
+H2D write:          1.68708 \
+H2D sync:           131.314 \
+Kernel (wait):      283045 \
+D2H sync:           43.1978 \
+D2H read:           0.115451  \
+Write output:       0.382424 \ 
+TOTAL end-to-end:   304863 
+
+============================
