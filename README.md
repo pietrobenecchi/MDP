@@ -3,6 +3,7 @@
 TIMING 
 
 Version 2 
+
 Hw emulation:
 
 === Timing breakdown (ms) ===
@@ -17,6 +18,22 @@ D2H sync:           41.4254 \
 D2H read:           0.072604 \
 Write output:       0.210913 \
 TOTAL end-to-end:   343236 
+
+============================
+
+Hw:
+=== Timing breakdown (ms) ===
+
+Parse input:        27.8885 \
+Init XRT:           198.928 \
+BO alloc:           1.67879 \
+H2D write:          0.192104 \
+H2D sync:           0.381412 \
+Kernel (wait):      246.276 \
+D2H sync:           0.097265 \
+D2H read:           0.013666 \
+Write output:       2.12421 \
+TOTAL end-to-end:   477.612 \
 
 ============================
 
