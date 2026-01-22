@@ -6,15 +6,17 @@ Version 2
 Hw emulation:
 
 === Timing breakdown (ms) ===
-Parse input:        68.5416
-Init XRT:           21818.3
-BO alloc:           124.51
-H2D write:          1.85389
-H2D sync:           133.515
-Kernel (wait):      321048
-D2H sync:           41.4254
-D2H read:           0.072604
-Write output:       0.210913
-TOTAL end-to-end:   343236
+
+Parse input:        68.5416 \
+Init XRT:           21818.3 \
+BO alloc:           124.51   \
+H2D write:          1.85389 \
+H2D sync:           133.515 \
+Kernel (wait):      321048 \
+D2H sync:           41.4254 \
+D2H read:           0.072604 \
+Write output:       0.210913 \
+TOTAL end-to-end:   343236 \
+
 ============================
 
