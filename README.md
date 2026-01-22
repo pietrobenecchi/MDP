@@ -33,7 +33,7 @@ Kernel (wait):      246.276 \
 D2H sync:           0.097265 \
 D2H read:           0.013666 \
 Write output:       2.12421 \
-TOTAL end-to-end:   477.612 \
+TOTAL end-to-end:   477.612 
 
 ============================
 
