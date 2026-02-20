@@ -6,6 +6,20 @@ This repository contains three versions:
 2. `m_axi_gmem0`, `m_axi_gmem1`, `m_axi_gmem2`, `m_axi_gmem3`, `m_axi_gmemQ` linked to `HBM[0]`
 3. `m_axi_0` and `m_axi_1` linked to `HBM[0]` and `HBM[1]`, respectively
 
+## Host application 
+The host application can be run by:
+
+export XCL_EMULATION_MODE=hw_emu
+export XRT_VERBOSE=3
+export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+
+/home/DIRECTORY/bambu_application/build/bambu_application \
+/home/DIRECTORY/xo/panda.xclbin \
+/home/DIRECTORY/data/input.data \
+/home/DIRECTORY/data/check.data
+
+If you need hw_emu you should export it, otherwise simply do not use this line.
+
 ## Create the `.xo`
 
 To create the `.xo`, put `bfs_translator.v`, `bfs.v`, and `panda_libtech.v` under a `src` folder.
