@@ -1,4 +1,4 @@
-# MDP-1
+# MDP
 
 This repository contains three versions:
 
@@ -34,17 +34,31 @@ After this, run the `xo_to_xclbin` script in the terminal to create the `.xclbin
 - `-t hw_emu`: hardware emulation only
 - `-t hw`: implementation flow (still generates a `.xclbin` file)
 
-## Debug flags
+## Signals & Debug
+You have two options to see the signals: 
+1 - add -g in the linking phase (xo to xclbin) 
+    In this way you can only see m_axi and s_axi signals. The file that you can see is under:
+    pfm_top_wrapper -> pfm_top_i -> pfm_dynamic_inst -> panda_1 and then Add to wave window (if you are using vivado)   
 
-- `-g`: debug waveform (you get `s_axi` and `m_axi` signals)
-- `-s`: generate kernel schematics
+2 - to see all the signals you need to follow point 1 plus add two file xrt.ini and something.tcl
+    When you run the host application and the kernel, with: 
 
-To observe all signals, you need two files:
+    export XCL_EMULATION_MODE=hw_emu
+    export XRT_VERBOSE=3
+    export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+    
+    /home/pietrobenecchi/Desktop/MDP/bambu_application/build/bambu_application \
+    /home/pietrobenecchi/xo/panda.xclbin \
+    /home/pietrobenecchi/Desktop/MDP/data/input.data \
+    /home/pietrobenecchi/Desktop/MDP/data/check.data
 
-- `xrt.ini` (Xilinx Runtime)
-- a `.tcl` file
+    Also add: export XRT_INI_PATH=/percorso/dove/hai/xrt.ini  
 
-See the `debug_all` folder for more information.
+    This should be not mandatory if you have the xrt.ini file in the same directory when you launch the application.
+    Remember in the xrt.ini file to change your path to the host. (qua controlla forse non necessario, se metti path relativo) 
+    You can find the file in debug_all
+
+   To have the schematic simply add -s`: generate kernel schematics. You will find a 
 
 ## Notes on `diff` folders
 
