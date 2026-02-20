@@ -9,6 +9,7 @@ This repository contains three versions:
 ## Host application 
 The host application can be run by:
 
+ ```bash
 export XCL_EMULATION_MODE=hw_emu
 export XRT_VERBOSE=3
 export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
@@ -17,6 +18,7 @@ export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY
 /home/DIRECTORY/xo/panda.xclbin \
 /home/DIRECTORY/data/input.data \
 /home/DIRECTORY/data/check.data
+```
 
 If you need hw_emu you should export it, otherwise simply do not use this line.
 
