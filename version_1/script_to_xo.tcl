@@ -13,9 +13,9 @@ file mkdir $XO_DIR
 create_project -force progetto_copia $PROJ_DIR -part xcu55c-fsvh2892-2L-e
 
 add_files -norecurse [list \
-  [file join $SRC_DIR bfs_new.v] \
-  [file join $SRC_DIR bfs_translator_new.v] \
-  [file join $SRC_DIR panda_libtech_new.v] \
+  [file join $SRC_DIR bfs.v] \
+  [file join $SRC_DIR bfs_translator.v] \
+  [file join $SRC_DIR panda_libtech.v] \
 ]
 update_compile_order -fileset sources_1
 

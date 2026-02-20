@@ -61,11 +61,11 @@ int main(int argc, char* argv[])
     // ----------------------------------------------------------
     std::cout << "[4] Allocazione buffer\n";
     auto bo_nodes        = xrt::bo(device, sizeof(data_v1->nodes),        krnl.group_id(0));
-    auto bo_edges        = xrt::bo(device, sizeof(data_v1->edges),        krnl.group_id(0));
-    auto bo_level        = xrt::bo(device, sizeof(data_v1->level),        krnl.group_id(0));
-    auto bo_level_counts = xrt::bo(device, sizeof(data_v1->level_counts), krnl.group_id(0));
-    auto bo_queue1       = xrt::bo(device, sizeof(queue1),                krnl.group_id(0));
-    auto bo_queue2       = xrt::bo(device, sizeof(queue2),                krnl.group_id(0));
+    auto bo_edges        = xrt::bo(device, sizeof(data_v1->edges),        krnl.group_id(1));
+    auto bo_level        = xrt::bo(device, sizeof(data_v1->level),        krnl.group_id(3));
+    auto bo_level_counts = xrt::bo(device, sizeof(data_v1->level_counts), krnl.group_id(4));
+    auto bo_queue1       = xrt::bo(device, sizeof(queue1),                krnl.group_id(5));
+    auto bo_queue2       = xrt::bo(device, sizeof(queue2),                krnl.group_id(6));
     // ----------------------------------------------------------
     // Copia CPU -> FPGA
     // ----------------------------------------------------------
