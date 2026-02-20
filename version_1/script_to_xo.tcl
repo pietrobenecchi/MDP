@@ -2,7 +2,7 @@
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
 set PROJ_DIR   [file normalize [file join $SCRIPT_DIR "build" "progetto_copia"]]
-set SRC_DIR    [file normalize [file join $SCRIPT_DIR "src"]]
+set SRC_DIR    [file normalize [file join $SCRIPT_DIR "version_1/src"]]
 set IP_ROOT    [file normalize [file join $SCRIPT_DIR "ip_pkg"]]
 set XO_DIR     [file normalize [file join $SCRIPT_DIR "xo"]]
 
