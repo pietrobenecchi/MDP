@@ -35,30 +35,39 @@ After this, run the `xo_to_xclbin` script in the terminal to create the `.xclbin
 - `-t hw`: implementation flow (still generates a `.xclbin` file)
 
 ## Signals & Debug
-You have two options to see the signals: 
-1 - add -g in the linking phase (xo to xclbin) 
-    In this way you can only see m_axi and s_axi signals. The file that you can see is under:
-    pfm_top_wrapper -> pfm_top_i -> pfm_dynamic_inst -> panda_1 and then Add to wave window (if you are using vivado)   
 
-2 - to see all the signals you need to follow point 1 plus add two file xrt.ini and something.tcl
-    When you run the host application and the kernel, with: 
+You have two options to inspect signals:
 
-    export XCL_EMULATION_MODE=hw_emu
-    export XRT_VERBOSE=3
-    export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
-    
-    /home/pietrobenecchi/Desktop/MDP/bambu_application/build/bambu_application \
-    /home/pietrobenecchi/xo/panda.xclbin \
-    /home/pietrobenecchi/Desktop/MDP/data/input.data \
-    /home/pietrobenecchi/Desktop/MDP/data/check.data
+1. Add `-g` during the link phase (`xo` to `xclbin`).
+   You can inspect only `m_axi` and `s_axi` signals.
+   In Vivado, navigate to:
+   `pfm_top_wrapper -> pfm_top_i -> pfm_dynamic_inst -> panda_1`,
+   then add signals to the wave window.
 
-    Also add: export XRT_INI_PATH=/percorso/dove/hai/xrt.ini  
+2. To inspect all signals, use option 1 and add `xrt.ini` plus a debug `.tcl` script.
+   Launch host and kernel with:
 
-    This should be not mandatory if you have the xrt.ini file in the same directory when you launch the application.
-    Remember in the xrt.ini file to change your path to the host. (qua controlla forse non necessario, se metti path relativo) 
-    You can find the file in debug_all
+   ```bash
+   export XCL_EMULATION_MODE=hw_emu
+   export XRT_VERBOSE=3
+   export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 
-   To have the schematic simply add -s`: generate kernel schematics. You will find a 
+   /home/pietrobenecchi/Desktop/MDP/bambu_application/build/bambu_application \
+   /home/pietrobenecchi/xo/panda.xclbin \
+   /home/pietrobenecchi/Desktop/MDP/data/input.data \
+   /home/pietrobenecchi/Desktop/MDP/data/check.data
+   ```
+
+   Optionally set:
+
+   ```bash
+   export XRT_INI_PATH=/path/to/xrt.ini
+   ```
+
+   If `xrt.ini` is in the same launch directory, `XRT_INI_PATH` may not be required.
+   Debug files are available in `debug_all/`.
+
+To generate kernel schematics, add `-s`.
 
 ## Notes on `diff` folders
 
