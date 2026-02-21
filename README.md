@@ -40,7 +40,7 @@ version_3/
 Run:
 
 ```bash
-vivado -mode batch -source script_to_xo.tcl
+vivado -mode batch -source version_X/script_to_xo.tcl
 ```
 
 After this, run the `xo_to_xclbin` script in the terminal to create the `.xclbin` (binary executable).
