@@ -2,7 +2,7 @@
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
 set PROJ_DIR   [file normalize [file join $SCRIPT_DIR "build" "progetto_copia"]]
-set SRC_DIR    [file normalize [file join $SCRIPT_DIR "version_3/rc"]]
+set SRC_DIR    [file normalize [file join $SCRIPT_DIR "src"]]
 set IP_ROOT    [file normalize [file join $SCRIPT_DIR "ip_pkg"]]
 set XO_DIR     [file normalize [file join $SCRIPT_DIR "xo"]]
 
@@ -63,7 +63,7 @@ ipx::add_register level_counts_1 $ab
 ipx::add_register queue1_1       $ab
 ipx::add_register queue2_1       $ab
 
-# --- Offsets: keep your convention (stride 0x8) ---
+# --- Offsets: (stride 0x8) ---
 # Original layout preserved for *_0 and starting_node:
 # 0x10 nodes, 0x18 edges, 0x20 starting_node, 0x28 level, 0x30 level_counts, 0x38 queue1, 0x40 queue2
 set_property address_offset 0x010 [ipx::get_registers nodes_0 -of_objects $ab]
@@ -82,7 +82,7 @@ set_property address_offset 0x060 [ipx::get_registers level_counts_1 -of_objects
 set_property address_offset 0x068 [ipx::get_registers queue1_1 -of_objects $ab]
 set_property address_offset 0x070 [ipx::get_registers queue2_1 -of_objects $ab]
 
-# Sizes (keep 32 as you had)
+# Sizes 32 for all 
 foreach r {nodes_0 edges_0 starting_node level_0 level_counts_0 queue1_0 queue2_0 \
            nodes_1 edges_1 level_1 level_counts_1 queue1_1 queue2_1} {
   set_property size 32 [ipx::get_registers $r -of_objects $ab]
@@ -108,7 +108,7 @@ ipx::add_register CTRL $ab
 set_property address_offset 0x000 [ipx::get_registers CTRL -of_objects $ab]
 set_property size 32 [ipx::get_registers CTRL -of_objects $ab]
 
-# FREQ tolerance (optional)
+# FREQ tolerance 
 ipx::add_bus_parameter FREQ_TOLERANCE_HZ [ipx::get_bus_interfaces ap_clk -of_objects $core]
 set_property value -1 [ipx::get_bus_parameters FREQ_TOLERANCE_HZ -of_objects \
   [ipx::get_bus_interfaces ap_clk -of_objects $core]]

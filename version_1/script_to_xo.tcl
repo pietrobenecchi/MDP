@@ -2,7 +2,7 @@
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
 set PROJ_DIR   [file normalize [file join $SCRIPT_DIR "build" "progetto_copia"]]
-set SRC_DIR    [file normalize [file join $SCRIPT_DIR "version_1/src"]]
+set SRC_DIR    [file normalize [file join $SCRIPT_DIR "src"]]
 set IP_ROOT    [file normalize [file join $SCRIPT_DIR "ip_pkg"]]
 set XO_DIR     [file normalize [file join $SCRIPT_DIR "xo"]]
 
@@ -37,7 +37,7 @@ set_property vitis_drc {ctrl_protocol ap_ctrl_hs} [ipx::current_core]
 ipx::associate_bus_interfaces -busif m_axi_gmem    -clock ap_clk [ipx::current_core]
 ipx::associate_bus_interfaces -busif s_axi_control -clock ap_clk [ipx::current_core]
 
-# Registers on s_axi_control memory map reg0 (assumed to exist)
+# Registers on s_axi_control memory map reg0
 set core [ipx::current_core]
 set mm   [ipx::get_memory_maps s_axi_control -of_objects $core]
 set ab   [ipx::get_address_blocks reg0 -of_objects $mm]
@@ -62,7 +62,7 @@ foreach r {nodes edges starting_node level level_counts queue1 queue2} {
   set_property size 32 [ipx::get_registers $r -of_objects $ab]
 }
 
-# Associate pointer-like registers to m_axi_gmem (as you did)
+# Associate pointer-like registers to m_axi_gmem 
 foreach r {nodes edges level level_counts queue1 queue2} {
   ipx::add_register_parameter ASSOCIATED_BUSIF [ipx::get_registers $r -of_objects $ab]
   set_property value m_axi_gmem [ipx::get_register_parameters ASSOCIATED_BUSIF -of_objects \
@@ -73,7 +73,7 @@ ipx::add_register CTRL $ab
 set_property address_offset 0x000 [ipx::get_registers CTRL -of_objects $ab]
 set_property size 32 [ipx::get_registers CTRL -of_objects $ab]
 
-# FREQ tolerance (ok tenerlo, ma non è sempre necessario)
+# FREQ tolerance
 ipx::add_bus_parameter FREQ_TOLERANCE_HZ [ipx::get_bus_interfaces ap_clk -of_objects $core]
 set_property value -1 [ipx::get_bus_parameters FREQ_TOLERANCE_HZ -of_objects \
   [ipx::get_bus_interfaces ap_clk -of_objects $core]]

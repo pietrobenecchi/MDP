@@ -2,7 +2,7 @@
 
 set SCRIPT_DIR [file dirname [file normalize [info script]]]
 set PROJ_DIR   [file normalize [file join $SCRIPT_DIR "build" "second_version"]]
-set SRC_DIR    [file normalize [file join $SCRIPT_DIR "version_2/src"]]
+set SRC_DIR    [file normalize [file join $SCRIPT_DIR "src"]]
 set IP_ROOT    [file normalize [file join $SCRIPT_DIR "ip_pkg"]]
 set XO_DIR     [file normalize [file join $SCRIPT_DIR "xo"]]
 
@@ -48,7 +48,7 @@ ipx::associate_bus_interfaces -busif m_axi_gmemQ   -clock ap_clk [ipx::current_c
 
 ipx::remove_bus_interface cache_reset $core
 
-# Registers on s_axi_control memory map reg0 (assumed to exist)
+# Registers on s_axi_control memory map reg0 
 set mm   [ipx::get_memory_maps s_axi_control -of_objects $core]
 set ab   [ipx::get_address_blocks reg0 -of_objects $mm]
 
@@ -73,7 +73,7 @@ foreach r {nodes edges starting_node level level_counts queue1 queue2} {
 }
 
 # Associate each pointer-like register to its specific m_axi bundle
-# Mapping (from your HLS pragmas):
+# Mapping
 # nodes        -> gmem0
 # edges        -> gmem1
 # level        -> gmem2
@@ -101,7 +101,7 @@ ipx::add_register CTRL $ab
 set_property address_offset 0x000 [ipx::get_registers CTRL -of_objects $ab]
 set_property size 32 [ipx::get_registers CTRL -of_objects $ab]
 
-# FREQ tolerance (ok tenerlo, ma non è sempre necessario)
+# FREQ tolerance 
 ipx::add_bus_parameter FREQ_TOLERANCE_HZ [ipx::get_bus_interfaces ap_clk -of_objects $core]
 set_property value -1 [ipx::get_bus_parameters FREQ_TOLERANCE_HZ -of_objects \
   [ipx::get_bus_interfaces ap_clk -of_objects $core]]

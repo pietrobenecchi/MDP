@@ -11,8 +11,8 @@ module AxiAddrHbmInsert #(
 
   localparam integer HBM_BIT_POS = 29;
 
-  assign awaddr_out = {awaddr_in[31:HBM_BIT_POS], HBM_SEL[0], awaddr_in[HBM_BIT_POS-1:0] };
-  assign araddr_out = {araddr_in[31:HBM_BIT_POS], HBM_SEL[0], araddr_in[HBM_BIT_POS-1:0] };
+  assign awaddr_out = {awaddr_in[30:HBM_BIT_POS], HBM_SEL[0], awaddr_in[HBM_BIT_POS-1:0] };
+  assign araddr_out = {araddr_in[30:HBM_BIT_POS], HBM_SEL[0], araddr_in[HBM_BIT_POS-1:0] };
 endmodule
 
 

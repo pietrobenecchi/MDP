@@ -1,0 +1,18 @@
+{
+    "kernelContainerValues": [
+        "panda:xo"
+    ],
+    "compile": "false",
+    "debug": "false",
+    "exportScript": "false",
+    "gccHostCompile": "false",
+    "generateEstimateRpt": "false",
+    "keepSolution": "false",
+    "link": "false",
+    "logDir": "\/home\/pietrobenecchi\/Documents\/MDP-1\/_x\/logs\/link",
+    "package": "false",
+    "reportDir": "\/home\/pietrobenecchi\/Documents\/MDP-1\/_x\/reports\/link",
+    "saveTemps": "false",
+    "verbose": "false",
+    "vplNoIpCache": "false"
+}
