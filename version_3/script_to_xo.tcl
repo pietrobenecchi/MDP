@@ -16,6 +16,7 @@ add_files -norecurse [list \
   [file join $SRC_DIR bfs.v] \
   [file join $SRC_DIR bfs_translator.v] \
   [file join $SRC_DIR panda_libtech.v] \
+  [file join $SRC_DIR axiAddrHbmInsert.v] \
 ]
 update_compile_order -fileset sources_1
 
