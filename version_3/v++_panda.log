@@ -1,0 +1,4 @@
+ERROR: [v++ 60-602] Source file does not exist: /home/pietrobenecchi/Documents/MDP-1/version_3/version_3/xo/panda.xo
+ERROR: [v++ 60-602] Source file does not exist: /home/pietrobenecchi/Documents/MDP-1/version_3/version_3/xo/panda.xo
+INFO: [v++ 60-1662] Stopping dispatch session having empty uuid.
+INFO: [v++ 60-1653] Closing dispatch client.
