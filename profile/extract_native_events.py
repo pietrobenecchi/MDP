@@ -2,12 +2,25 @@
 
 import argparse
 import csv
-from decimal import Decimal, getcontext
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, getcontext
 from pathlib import Path
 
 
 getcontext().prec = 50
 NS_PER_MS = Decimal("1000000")
+TRACE_SECTIONS = {"HEADER", "STRUCTURE", "MAPPING", "EVENTS", "DEPENDENCIES"}
+
+
+@dataclass(frozen=True)
+class NativeEvent:
+    event_id: int
+    parent_id: int
+    timestamp_ms: Decimal
+    row_id: str
+    trace_type: str
+    name_id: str
+    event_name: str
 
 
 def resolve_input_path(path_str: str | None) -> Path:
@@ -31,11 +44,38 @@ def decimal_to_string(value: Decimal) -> str:
     return rendered or "0"
 
 
+def parse_event_row(row: list[str], mapping: dict[str, str]) -> NativeEvent | None:
+    if len(row) < 6:
+        return None
+
+    try:
+        event_id = int(row[0].strip())
+        parent_id = int(row[1].strip())
+        timestamp_ms = Decimal(row[2].strip())
+    except (ValueError, InvalidOperation):
+        return None
+
+    row_id = row[3].strip()
+    trace_type = row[4].strip()
+    name_id = row[5].strip()
+    event_name = mapping.get(name_id, name_id)
+
+    return NativeEvent(
+        event_id=event_id,
+        parent_id=parent_id,
+        timestamp_ms=timestamp_ms,
+        row_id=row_id,
+        trace_type=trace_type,
+        name_id=name_id,
+        event_name=event_name,
+    )
+
+
 def parse_trace(path: Path) -> list[dict[str, object]]:
     mapping: dict[str, str] = {}
-    pending: dict[int, dict[str, object]] = {}
+    pending: dict[int, NativeEvent] = {}
     rows: list[dict[str, object]] = []
-    section = None
+    section: str | None = None
 
     with path.open(newline="") as handle:
         reader = csv.reader(handle)
@@ -44,7 +84,7 @@ def parse_trace(path: Path) -> list[dict[str, object]]:
                 continue
 
             label = row[0].strip()
-            if label in {"HEADER", "STRUCTURE", "MAPPING", "EVENTS", "DEPENDENCIES"}:
+            if label in TRACE_SECTIONS:
                 section = label
                 continue
 
@@ -53,52 +93,41 @@ def parse_trace(path: Path) -> list[dict[str, object]]:
                     mapping[row[0].strip()] = row[1].strip()
                 continue
 
-            if section != "EVENTS" or len(row) < 6:
+            if section != "EVENTS":
                 continue
 
-            try:
-                event_id = int(row[0].strip())
-                parent_id = int(row[1].strip())
-                timestamp_ms = Decimal(row[2].strip())
-            except ValueError:
+            event = parse_event_row(row, mapping)
+            if event is None:
                 continue
 
-            row_id = row[3].strip()
-            trace_type = row[4].strip()
-            name_id = row[5].strip()
-            event_name = mapping.get(name_id, name_id)
-
-            if parent_id == 0:
-                pending[event_id] = {
-                    "event_id": event_id,
-                    "parent_id": parent_id,
-                    "timestamp_ms": timestamp_ms,
-                    "row_id": row_id,
-                    "trace_type": trace_type,
-                    "name_id": name_id,
-                    "event_name": event_name,
-                }
+            if event.parent_id == 0:
+                pending[event.event_id] = event
                 continue
 
-            start = pending.get(parent_id)
+            start = pending.get(event.parent_id)
             if start is None:
                 continue
 
-            if start["name_id"] != name_id or start["trace_type"] != trace_type:
+            if (
+                start.name_id != event.name_id
+                or start.trace_type != event.trace_type
+                or start.row_id != event.row_id
+            ):
                 continue
 
-            start_ns = start["timestamp_ms"] * NS_PER_MS
-            end_ns = timestamp_ms * NS_PER_MS
+            start_ns = start.timestamp_ms * NS_PER_MS
+            end_ns = event.timestamp_ms * NS_PER_MS
             rows.append(
                 {
-                    "event_name": event_name,
-                    "start_event_id": start["event_id"],
-                    "end_event_id": event_id,
+                    "event_name": start.event_name,
+                    "start_event_id": start.event_id,
+                    "end_event_id": event.event_id,
                     "start_ns": decimal_to_string(start_ns),
                     "end_ns": decimal_to_string(end_ns),
                     "total_time_ns": decimal_to_string(end_ns - start_ns),
                 }
             )
+            pending.pop(event.parent_id, None)
 
     rows.sort(
         key=lambda row: (

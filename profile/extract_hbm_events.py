@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import re
 from decimal import Decimal, getcontext
 from pathlib import Path
@@ -62,6 +63,68 @@ def decimal_to_string(value: Decimal) -> str:
     if "." in rendered:
         rendered = rendered.rstrip("0").rstrip(".")
     return rendered or "0"
+
+
+def hsl_to_rgb(hue: float, saturation: float, lightness: float) -> tuple[int, int, int]:
+    chroma = (1 - abs(2 * lightness - 1)) * saturation
+    hue_segment = hue / 60
+    secondary = chroma * (1 - abs(hue_segment % 2 - 1))
+    red = green = blue = 0.0
+
+    if 0 <= hue_segment < 1:
+        red, green = chroma, secondary
+    elif 1 <= hue_segment < 2:
+        red, green = secondary, chroma
+    elif 2 <= hue_segment < 3:
+        green, blue = chroma, secondary
+    elif 3 <= hue_segment < 4:
+        green, blue = secondary, chroma
+    elif 4 <= hue_segment < 5:
+        red, blue = secondary, chroma
+    else:
+        red, blue = chroma, secondary
+
+    match = lightness - chroma / 2
+    return (
+        round((red + match) * 255),
+        round((green + match) * 255),
+        round((blue + match) * 255),
+    )
+
+
+def rgb_to_hex(red: int, green: int, blue: int) -> str:
+    return f"#{red:02X}{green:02X}{blue:02X}"
+
+
+def relative_luminance(red: int, green: int, blue: int) -> float:
+    def convert(channel: int) -> float:
+        value = channel / 255
+        if value <= 0.03928:
+            return value / 12.92
+        return ((value + 0.055) / 1.055) ** 2.4
+
+    return (
+        0.2126 * convert(red)
+        + 0.7152 * convert(green)
+        + 0.0722 * convert(blue)
+    )
+
+
+def text_color_for_background(red: int, green: int, blue: int) -> str:
+    return "#000000" if relative_luminance(red, green, blue) > 0.45 else "#FFFFFF"
+
+
+def color_for_row(row: dict[str, object]) -> tuple[str, str]:
+    key = "|".join(
+        str(row[column])
+        for column in ("transaction_name", "hbm", "arg", "bundle")
+    )
+    digest = hashlib.md5(key.encode("utf-8")).digest()
+    hue = (int.from_bytes(digest[:2], "big") / 65535) * 360
+    saturation = 0.55 + (digest[2] / 255) * 0.15
+    lightness = 0.45 + (digest[3] / 255) * 0.10
+    red, green, blue = hsl_to_rgb(hue, saturation, lightness)
+    return rgb_to_hex(red, green, blue), text_color_for_background(red, green, blue)
 
 
 def parse_trace(path: Path) -> list[dict[str, object]]:
@@ -171,7 +234,7 @@ def parse_trace(path: Path) -> list[dict[str, object]]:
     return extracted
 
 
-def write_events_csv(path: Path, rows: list[dict[str, object]]) -> None:
+def write_events_csv(path: Path, rows: list[dict[str, object]], with_colors: bool = False) -> None:
     fieldnames = [
         "transaction_name",
         "hbm",
@@ -183,10 +246,23 @@ def write_events_csv(path: Path, rows: list[dict[str, object]]) -> None:
         "start_event_id",
         "end_event_id",
     ]
+    if with_colors:
+        fieldnames.extend(["color", "text_color"])
+
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(rows)
+        if with_colors:
+            colored_rows = []
+            for row in rows:
+                colored_row = dict(row)
+                color, text_color = color_for_row(row)
+                colored_row["color"] = color
+                colored_row["text_color"] = text_color
+                colored_rows.append(colored_row)
+            writer.writerows(colored_rows)
+        else:
+            writer.writerows(rows)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -202,6 +278,11 @@ def build_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         help="Output CSV path. Default: device_trace_events.csv next to the input trace.",
+    )
+    parser.add_argument(
+        "--with-colors",
+        action="store_true",
+        help="Add stable color columns (color, text_color) to the output CSV.",
     )
     return parser
 
@@ -219,7 +300,7 @@ def main() -> None:
         raise SystemExit(f"No paired read/write HBM events found in {input_path}.")
 
     output_path = Path(args.output).expanduser().resolve() if args.output else default_output_path(input_path)
-    write_events_csv(output_path, rows)
+    write_events_csv(output_path, rows, with_colors=args.with_colors)
 
     print(f"Input: {input_path}")
     print(f"Output: {output_path}")
