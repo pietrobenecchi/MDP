@@ -105,9 +105,21 @@ You have two options to inspect signals:
    export XCL_EMULATION_MODE=hw_emu
    export XRT_VERBOSE=3
    export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+   ```
+   For version 1 and 2
+   
+   ```bash
+   ./host_application_v1_v2/build/bambu_application \
+   ./host_application_v1_v2/xo/panda.xclbin \
+   ./data/input.data \
+   ./data/check.data
+   ```
 
-   ./host_version_XX/build/bambu_application \
-   ./host_version_XX/xo/panda.xclbin \
+   For version 3
+   
+   ```bash
+   ./host_application_v3/build/bambu_application \
+   ./host_application_v3/xo/panda.xclbin \
    ./data/input.data \
    ./data/check.data
    ```
