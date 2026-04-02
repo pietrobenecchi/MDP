@@ -7,6 +7,31 @@ This repository contains three versions:
 3. `m_axi_0` and `m_axi_1` linked to `HBM[0]` and `HBM[1]`, respectively
 
 ## Host application 
+The host application can be compiled from the repository root without moving into the project folders.
+
+Before building, make sure the Vitis and XRT environment variables are available. Here are some possible solutions
+
+```bash
+export XILINX_VITIS=/home/DIRECTORY/2025.1/Vitis
+export XILINX_XRT=/opt/xilinx/xrt
+```
+
+For `host_application_v1_v2`:
+
+```bash
+cmake -S host_application_v1_v2 -B build/host_application_v1_v2
+cmake --build build/host_application_v1_v2 -j
+```
+
+For `host_application_v3`:
+
+```bash
+cmake -S host_application_v3 -B build/host_application_v3
+cmake --build build/host_application_v3 -j
+```
+
+The generated executable is named `bambu_application` and will be created under the selected build directory.
+
 The host application can be run by:
 
  ```bash
