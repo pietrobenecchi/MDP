@@ -38,8 +38,21 @@ The host application can be run by:
 export XCL_EMULATION_MODE=hw_emu
 export XRT_VERBOSE=3
 export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+```
 
-/home/DIRECTORY/bambu_application/build/bambu_application \
+For `host_application_v1_v2`:
+
+ ```bash
+
+/home/DIRECTORY/host_application_v1_v2/build/bambu_application \
+/home/DIRECTORY/xo/panda.xclbin \
+/home/DIRECTORY/data/input.data \
+/home/DIRECTORY/data/check.data
+```
+For `host_application_v3`:
+
+ ```bash
+/home/DIRECTORY/host_application_v3/build/bambu_application \
 /home/DIRECTORY/xo/panda.xclbin \
 /home/DIRECTORY/data/input.data \
 /home/DIRECTORY/data/check.data
@@ -93,10 +106,10 @@ You have two options to inspect signals:
    export XRT_VERBOSE=3
    export LD_LIBRARY_PATH=/opt/xilinx/xrt/lib:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 
-   /home/pietrobenecchi/Desktop/MDP/bambu_application/build/bambu_application \
-   /home/pietrobenecchi/xo/panda.xclbin \
-   /home/pietrobenecchi/Desktop/MDP/data/input.data \
-   /home/pietrobenecchi/Desktop/MDP/data/check.data
+   ./host_version_XX/build/bambu_application \
+   ./host_version_XX/xo/panda.xclbin \
+   ./data/input.data \
+   ./data/check.data
    ```
 
    Optionally set:
